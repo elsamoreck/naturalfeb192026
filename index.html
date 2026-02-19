@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Flirting Naturally</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.18) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background: var(--red);
+            padding: 14px 32px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-badge span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(48px, 11vw, 120px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-cue .text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .line {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Fundamental Sections */
+        .fundamental {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .fundamental-bg {
+            position: absolute;
+            top: 50px;
+            right: -10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 320px;
+            line-height: 0.7;
+            color: var(--off-black);
+            opacity: 0.5;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .fundamental-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .fundamental-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .fundamental-num {
+            width: 58px;
+            height: 58px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .fundamental-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .fundamental-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        .fundamental h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .fundamental p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .fundamental strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .fundamental em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Practice Box */
+        .practice-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .practice-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            padding: 18px 26px;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .practice-content {
+            padding: 20px 26px 26px;
+        }
+
+        .practice-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .practice-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .practice-item .bullet {
+            width: 24px;
+            height: 24px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .practice-item p {
+            font-size: 16px;
+            color: var(--off-white);
+            margin: 0;
+            padding-top: 2px;
+        }
+
+        /* Natural Box */
+        .natural-box {
+            background: rgba(227, 28, 37, 0.08);
+            border-left: 4px solid var(--red);
+            padding: 26px 28px;
+            margin-top: 24px;
+        }
+
+        .natural-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        .natural-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .cta-content p {
+            font-size: 19px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        .cta-content strong {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .fundamental-bg {
+                font-size: 180px;
+                top: 80px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+            
+            .cta-content h2 {
+                font-size: 28px;
+            }
+            
+            .cta-content p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>NATURAL ATTRACTION</span>
+        </div>
+        <h1><span class="accent">MASTER<br>FLIRTING<br>NATURALLY</span></h1>
+        <p class="hero-sub">Stop following scripts. Three fundamentals that make flirting feel effortless instead of forced—creating chemistry that flows naturally from who you are.</p>
+        <div class="scroll-cue">
+            <span class="text">DISCOVER</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>Your flirting is mechanical and obvious. You follow scripts, use rehearsed lines, and try techniques that feel unnatural. She senses you're performing instead of being—and it kills attraction immediately. The truth about natural flirting: it's not about what you say, it's about the energy and frame you bring to interactions. Men who flirt naturally don't follow formulas—they operate from fundamental principles that make playful tension automatic instead of manufactured.</p>
+            <p>These three fundamentals create effortless flirting that flows naturally from confident masculine energy. They're not techniques to memorize—they're mindsets and approaches that make sexual tension and playful banter emerge organically. When you internalize these, you stop trying to flirt and simply become flirtatious—creating chemistry without thinking about it consciously. This is how natural charmers operate: not through scripts, but through embodied principles that make attraction building automatic.</p>
+        </section>
+
+        <section class="fundamental">
+            <div class="fundamental-bg">01</div>
+            <div class="fundamental-content">
+                <div class="fundamental-header">
+                    <div class="fundamental-num"><span>01</span></div>
+                    <span class="fundamental-tag">FUNDAMENTAL ONE</span>
+                </div>
+                <h2>PLAYFUL ASSUMPTION—TREAT HER AS ALREADY ATTRACTED</h2>
+                <p>Awkward men seek permission and validation constantly. Natural flirts operate from playful assumption that attraction already exists. <strong>You don't ask if she likes you—you assume she does and tease her about it playfully. This presumption itself creates the attraction you're assuming.</strong></p>
+                <p>This fundamental shifts everything. Instead of trying to build attraction through convincing, you act as if it's already there and play with that dynamic. <em>"You're staring again. I get it, I'm distracting" delivered with playful smile creates more chemistry than "So do you think I'm attractive?" The assumption creates reality.</em></p>
+                <p>The key is lightness and humor. You're not seriously claiming she's into you—you're playfully teasing the possibility. This creates fun tension where she either confirms the attraction or playfully denies it—both responses engage her emotionally and move things forward. Assumption removes all neediness while creating flirtatious frame.</p>
+                <div class="practice-box">
+                    <h3>HOW TO PRACTICE THIS FUNDAMENTAL</h3>
+                    <div class="practice-content">
+                        <div class="practice-item">
+                            <div class="bullet">✓</div>
+                            <p>"You're staring. I know, I'm distracting. Try to focus." Said playfully, not seriously. Assumes her attraction.</p>
+                        </div>
+                        <div class="practice-item">
+                            <div class="bullet">✓</div>
+                            <p>"Stop trying to impress me. It's working but still." Teases by assuming she's pursuing you—flips dynamic playfully.</p>
+                        </div>
+                        <div class="practice-item">
+                            <div class="bullet">✓</div>
+                            <p>"You're trouble. I can tell." Assumes she's dangerously attractive to you—creates sexual frame without stating it directly.</p>
+                        </div>
+                        <div class="practice-item">
+                            <div class="bullet">✓</div>
+                            <p>"We'd be a disaster together. In the best way." Assumes mutual attraction and chemistry before it's been established.</p>
+                        </div>
+                        <div class="practice-item">
+                            <div class="bullet">✓</div>
+                            <p>Deliver everything with slight smile and warm eye contact. The playfulness prevents offense while creating tension.</p>
+                        </div>
+                        <div class="practice-item">
+                            <div class="bullet">✓</div>
+                            <p>Practice assuming attraction exists instead of seeking it. This confidence itself generates the attraction you're assuming.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="natural-box">
+                    <h3>WHY THIS FEELS NATURAL</h3>
+                    <p>Playful assumption eliminates neediness and validation-seeking that kills attraction. You're not asking or hoping—you're playfully teasing a reality you assume exists. This confidence is magnetic. She engages with the playful frame either confirming or denying, both creating emotional investment. The assumption itself often becomes reality through its boldness. This feels natural because it flows from confident masculine energy, not scripted lines.</p>
+                </div>
+            </div>
+        </fundamental>
+
+        <section class="fundamental">
+            <div class="fundamental-bg">02</div>
+            <div class="fundamental-content">
+                <div class="fundamental-header">
+                    <div class="fundamental-num"><span>02</span></div>
+                    <span class="fundamental-tag">FUNDAMENTAL TWO</span>
+                </div>
+                <h2>AMUSED MASTERY—OBSERVE AND TEASE WHAT YOU NOTICE</h2>
+                <p>Boring men take everything seriously. Natural flirts observe details and playfully tease what they notice. <strong>You're amused by her quirks, contradictions, and behaviors—not judging, just entertained. This amused mastery frame makes everything flirtatious automatically.</strong></p>
+                <p>This fundamental creates constant opportunities for playful banter. Instead of standard questions, you make observations and tease them. <em>"You ordered that confidently but you're second-guessing it now. Interesting." This observation shows you're paying attention and creates playful tension through calling out her behavior.</em></p>
+                <p>The key is genuine amusement, not cruelty. You're entertained by human nature and comfortable pointing out contradictions lightheartedly. She feels seen in ways most men never notice while being teased playfully. This combination of attention plus teasing is irresistibly flirtatious when delivered with warmth.</p>
+                <div class="practice-box">
+                    <h3>HOW TO PRACTICE THIS FUNDAMENTAL</h3>
+                    <div class="practice-content">
+                        <div class="practice-item">
+                            <div class="bullet">✓</div>
+                            <p>"You planned that outfit for three hours. Admit it." Tease her intentionality with amusement, not judgment.</p>
+                        </div>
+                        <div class="practice-item">
+                            <div class="bullet">✓</div>
+                            <p>"You said you're spontaneous but you've mentioned three detailed plans. That's not spontaneity." Call out contradiction playfully.</p>
+                        </div>
+                        <div class="practice-item">
+                            <div class="bullet">✓</div>
+                            <p>"That eye roll. You do that when you're pretending not to care but you totally do." Notice micro-expressions teasingly.</p>
+                        </div>
+                        <div class="practice-item">
+                            <div class="bullet">✓</div>
+                            <p>"You're either super confident or really good at faking it. Haven't decided yet." Observe aloud with amused curiosity.</p>
+                        </div>
+                        <div class="practice-item">
+                            <div class="bullet">✓</div>
+                            <p>Watch for small behaviors: how she orders, body language, verbal patterns. Point them out playfully with warmth.</p>
+                        </div>
+                        <div class="practice-item">
+                            <div class="bullet">✓</div>
+                            <p>Frame is entertained observer, not harsh critic. You're amused by human nature, including hers. This creates attraction.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="natural-box">
+                    <h3>WHY THIS FEELS NATURAL</h3>
+                    <p>Amused mastery flows from genuine observation rather than scripted lines. You're noticing real things about her and playfully commenting—not following formulas. She feels uniquely seen because you're responding to her specifically, not running generic game. The amusement prevents harshness while the observation shows you're paying real attention. This combination is naturally flirtatious because it's authentic noticing plus playful framing.</p>
+                </div>
+            </div>
+        </fundamental>
+
+        <section class="fundamental">
+            <div class="fundamental-bg">03</div>
+            <div class="fundamental-content">
+                <div class="fundamental-header">
+                    <div class="fundamental-num"><span>03</span></div>
+                    <span class="fundamental-tag">FUNDAMENTAL THREE</span>
+                </div>
+                <h2>COMFORTABLE SILENCE—LET TENSION BUILD NATURALLY</h2>
+                <p>Nervous men fill every silence with talking. Natural flirts are comfortable with silence, letting sexual tension build naturally. <strong>You don't panic when conversation pauses—you hold eye contact, smile slightly, and let the moment breathe. This comfort with intensity is devastatingly attractive.</strong></p>
+                <p>This fundamental separates confident men from nervous ones instantly. Silence creates space for tension—but only if you're comfortable holding it. <em>Most men break charged moments with nervous chatter. You lean into them. The pause after a flirtatious comment, the extended eye contact, the moment before kissing—these silences are where attraction intensifies.</em></p>
+                <p>The key is embracing discomfort as a feature, not a bug. Sexual tension feels intense—that's the point. When you don't rush to relieve it through talking, you let it build to levels that create undeniable chemistry. She feels the charge and recognizes you're confident enough to sit in it without panicking.</p>
+                <div class="practice-box">
+                    <h3>HOW TO PRACTICE THIS FUNDAMENTAL</h3>
+                    <div class="practice-content">
+                        <div class="practice-item">
+                            <div class="bullet">✓</div>
+                            <p>After flirty comment: pause 2-3 seconds holding eye contact before continuing. Let the comment land and create tension.</p>
+                        </div>
+                        <div class="practice-item">
+                            <div class="bullet">✓</div>
+                            <p>During conversation lulls: don't panic-fill silence. Hold eye contact with slight smile. Embrace the intensity naturally.</p>
+                        </div>
+                        <div class="practice-item">
+                            <div class="bullet">✓</div>
+                            <p>When she finishes speaking: pause before responding. This creates anticipation and shows you're not nervous or rushing.</p>
+                        </div>
+                        <div class="practice-item">
+                            <div class="bullet">✓</div>
+                            <p>Practice 3-5 second eye contact holds without speaking. Get comfortable with intensity that silence creates.</p>
+                        </div>
+                        <div class="practice-item">
+                            <div class="bullet">✓</div>
+                            <p>Before physical escalation: let silence build. The anticipation before touch is more powerful than touch itself.</p>
+                        </div>
+                        <div class="practice-item">
+                            <div class="bullet">✓</div>
+                            <p>Your comfort with silence signals confidence and experience. Nervous energy kills attraction. Stillness creates it.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="natural-box">
+                    <h3>WHY THIS FEELS NATURAL</h3>
+                    <p>Comfortable silence flows from genuine confidence rather than performed techniques. You're not strategically using silence—you're genuinely comfortable with intensity. This authenticity registers as powerful masculine presence. She feels the charge building naturally, not manufactured through tactics. The silence creates space for sexual tension that words would dissipate. This feels natural because it is natural—confident men don't need to fill every moment with noise.</p>
+                </div>
+            </div>
+        </fundamental>
+
+        <div class="bottom-block">
+            <p>Three fundamentals that make flirting natural and effortless. Playful assumption—assume attraction exists and tease that reality, eliminate neediness through confident presumption. Amused mastery—observe her quirks and contradictions then playfully tease what you notice, show genuine attention combined with lighthearted framing. Comfortable silence—let tension build naturally through pauses and eye contact, embrace intensity without nervous chatter. Stop following scripts. Start embodying principles that make chemistry flow naturally from confident masculine energy.</p>
+        </div>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Make Flirting Feel Effortless and Natural?</h2>
+                <p>Check the link in my Instagram bio for my <strong>Flirt With Her 2.0</strong> course—the complete system that builds natural flirting ability from the ground up.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
